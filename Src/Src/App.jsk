@@ -1,0 +1,226 @@
+import React, { useState } from 'react';
+import {
+  Home, Search, PlusSquare, Film, User, Heart,
+  MessageCircle, Send, Bookmark, MoreHorizontal,
+  Compass, Bell, Settings, Lock, Image, Moon, Sun
+} from 'lucide-react';
+
+export default function App() {
+  const [page, setPage] = useState('Home');
+  const [liked, setLiked] = useState({});
+  const [dark, setDark] = useState(false);
+
+  const posts = [
+    {
+      id: 1,
+      user: 'rahul_sharma',
+      name: 'Rahul Sharma',
+      image: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900',
+      caption: 'Nature is the best therapy. 🌿',
+      likes: 1240
+    },
+    {
+      id: 2,
+      user: 'priya',
+      name: 'Priya',
+      image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900',
+      caption: 'Every moment is beautiful. ❤️',
+      likes: 856
+    }
+  ];
+
+  const navigation = [
+    { name: 'Home', icon: Home },
+    { name: 'Explore', icon: Search },
+    { name: 'Create', icon: PlusSquare },
+    { name: 'Reels', icon: Film },
+    { name: 'Messages', icon: MessageCircle },
+    { name: 'Notifications', icon: Bell },
+    { name: 'Profile', icon: User }
+  ];
+
+  function toggleLike(id) {
+    setLiked(old => ({ ...old, [id]: !old[id] }));
+  }
+
+  return (
+    <div className={dark ? 'sutra dark' : 'sutra'}>
+      <header className="topbar">
+        <div className="brand">SUTRA<span>.</span></div>
+        <div className="top-actions">
+          <button onClick={() => setDark(!dark)}>
+            {dark ? <Sun /> : <Moon />}
+          </button>
+          <button onClick={() => setPage('Messages')}><Send /></button>
+        </div>
+      </header>
+
+      <div className="layout">
+        <aside className="sidebar">
+          <h2>SUTRA.</h2>
+          {navigation.map(item => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.name}
+                className={page === item.name ? 'nav-active' : ''}
+                onClick={() => setPage(item.name)}
+              >
+                <Icon size={22} /> {item.name}
+              </button>
+            );
+          })}
+          <button onClick={() => setPage('Settings')}>
+            <Settings size={22} /> Settings
+          </button>
+        </aside>
+
+        <main className="content">
+          {page === 'Home' && (
+            <>
+              <h2>Home Feed</h2>
+              <div className="stories">
+                {['Your Story', 'Rahul', 'Priya', 'Aman', 'Neha'].map((name, i) => (
+                  <div className="story" key={name}>
+                    <div className="story-ring">
+                      <img src={`https://i.pravatar.cc/100?img=${i + 10}`} />
+                    </div>
+                    <small>{name}</small>
+                  </div>
+                ))}
+              </div>
+
+              {posts.map(post => (
+                <article className="post" key={post.id}>
+                  <div className="post-user">
+                    <img src={`https://i.pravatar.cc/100?img=${post.id + 10}`} />
+                    <div>
+                      <b>{post.user}</b>
+                      <small>{post.name}</small>
+                    </div>
+                    <MoreHorizontal />
+                  </div>
+                  <img className="post-image" src={post.image} />
+                  <div className="post-actions">
+                    <button onClick={() => toggleLike(post.id)}>
+                      <Heart fill={liked[post.id] ? 'red' : 'none'}
+                        color={liked[post.id] ? 'red' : 'currentColor'} />
+                    </button>
+                    <button onClick={() => alert('Comments coming soon')}><MessageCircle /></button>
+                    <button><Send /></button>
+                    <button className="save"><Bookmark /></button>
+                  </div>
+                  <div className="post-caption">
+                    <b>{post.likes + (liked[post.id] ? 1 : 0)} likes</b>
+                    <p><b>{post.user}</b> {post.caption}</p>
+                  </div>
+                </article>
+              ))}
+            </>
+          )}
+
+          {page === 'Explore' && (
+            <section>
+              <h2>Explore Sutra</h2>
+              <input placeholder="Search people and posts..." />
+              <p>Discover new people and content.</p>
+              <Compass size={45} />
+            </section>
+          )}
+
+          {page === 'Create' && (
+            <section>
+              <h2>Create a Post</h2>
+              <div className="create-box">
+                <Image size={45} />
+                <p>Choose a photo or video</p>
+                <input type="file" accept="image/*,video/*" />
+                <textarea placeholder="Write a caption..." />
+                <button onClick={() => alert('Post upload will be connected to the database later.')}>
+                  Create Post
+                </button>
+              </div>
+            </section>
+          )}
+
+          {page === 'Reels' && (
+            <section>
+              <h2>Sutra Reels</h2>
+              <div className="empty">
+                <Film size={50} />
+                <p>Discover short videos on Sutra.</p>
+              </div>
+            </section>
+          )}
+
+          {page === 'Messages' && (
+            <section>
+              <h2>Messages</h2>
+              <div className="empty">
+                <MessageCircle size={45} />
+                <p>Your conversations will appear here.</p>
+                <button onClick={() => setPage('Secret Chat')}>
+                  <Lock size={17} /> Secret Chat
+                </button>
+              </div>
+            </section>
+          )}
+
+          {page === 'Secret Chat' && (
+            <section>
+              <h2><Lock size={22} /> Secret Chat</h2>
+              <p>Private conversations with end-to-end encryption.</p>
+              <p>Screenshot alerts and recording protection will be added with native device support.</p>
+            </section>
+          )}
+
+          {page === 'Notifications' && (
+            <section>
+              <h2>Notifications</h2>
+              <p>You are all caught up!</p>
+            </section>
+          )}
+
+          {page === 'Profile' && (
+            <section className="profile">
+              <h2>Your Profile</h2>
+              <img src="https://i.pravatar.cc/150?img=12" />
+              <h3>Sutra User</h3>
+              <p>@sutra_user</p>
+              <p>Welcome to my Sutra profile! ✨</p>
+              <div className="stats">
+                <b>0 Posts</b>
+                <b>0 Followers</b>
+                <b>0 Following</b>
+              </div>
+              <button onClick={() => alert('Profile editing will be connected later.')}>Edit Profile</button>
+            </section>
+          )}
+
+          {page === 'Settings' && (
+            <section>
+              <h2>Settings & Privacy</h2>
+              <p><Lock size={18} /> Account Privacy</p>
+              <p><Bell size={18} /> Notifications</p>
+              <p><Moon size={18} /> Appearance</p>
+              <p>Security and Login</p>
+            </section>
+          )}
+        </main>
+      </div>
+
+      <nav className="mobile-nav">
+        {navigation.slice(0, 5).map(item => {
+          const Icon = item.icon;
+          return (
+            <button key={item.name}
+              onClick={() => setPage(item.name)}
+              className={page === item.name ? 'nav-active' : ''}>
+              <Icon size={23} />
+            </button>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
