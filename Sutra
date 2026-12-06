@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUTRA - Connect Beyond Limits</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7fa;color:#202033;font-family:Arial,sans-serif}
+header{padding:17px;background:white;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:#6845d8}
+main{max-width:600px;margin:auto;padding:15px}
+.stories{display:flex;gap:15px;overflow:auto;padding:12px;background:white;border-radius:15px}
+.story{text-align:center;min-width:65px;font-size:12px}
+.circle{width:58px;height:58px;border-radius:50%;background:linear-gradient(45deg,#ff8a00,#e84393,#7445e8);padding:3px;margin:auto auto 5px}
+.circle img{width:100%;height:100%;border-radius:50%;border:2px solid white;object-fit:cover}
+.post{background:white;border-radius:15px;margin-top:18px;overflow:hidden}
+.user{padding:13px;font-weight:bold}
+.post img{width:100%;display:block;max-height:450px;object-fit:cover}
+.actions{padding:12px;font-size:23px}
+.actions button{border:0;background:none;font-size:23px;cursor:pointer}
+.caption{padding:0 14px 15px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:13px 3px}
+nav button{border:0;background:none;font-size:21px;cursor:pointer}
+nav button.active{color:#6845d8}
+#page{padding-bottom:75px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SUTRA</div>
+<div>♡　✉</div>
+</header>
+<main id="page">
+<div class="stories">
+<div class="story"><div class="circle"><img src="https://i.pravatar.cc/100?img=12"></div>Your story</div>
+<div class="story"><div class="circle"><img src="https://i.pravatar.cc/100?img=5"></div>Rahul</div>
+<div class="story"><div class="circle"><img src="https://i.pravatar.cc/100?img=8"></div>Priya</div>
+<div class="story"><div class="circle"><img src="https://i.pravatar.cc/100?img=15"></div>Aman</div>
+<div class="story"><div class="circle"><img src="https://i.pravatar.cc/100?img=20"></div>Neha</div>
+</div>
+<div class="post">
+<div class="user">👤 Rahul Sharma · Following</div>
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800" alt="Nature">
+<div class="actions">
+<button onclick="like(this)">♡</button>
+<button onclick="alert('Comments coming soon')">♧</button>
+<button onclick="alert('Share coming soon')">➤</button>
+</div>
+<div class="caption"><b>Rahul Sharma</b> Beautiful moments with nature 🌿</div>
+</div>
+<div class="post">
+<div class="user">👤 Priya · Following</div>
+<img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800" alt="Flowers">
+<div class="actions"><button onclick="like(this)">♡</button> <button>♧</button> <button>➤</button></div>
+<div class="caption"><b>Priya</b> Life is beautiful ❤️</div>
+</div>
+</main>
+<nav>
+<button class="active" onclick="show('Home',this)">⌂</button>
+<button onclick="show('Explore',this)">⌕</button>
+<button onclick="show('Create',this)">⊕</button>
+<button onclick="show('Reels',this)">▷</button>
+<button onclick="show('Profile',this)">◉</button>
+</nav>
+<script>
+function like(btn){
+btn.innerText=btn.innerText==='♡'?'♥':'♡';
+btn.style.color=btn.innerText==='♥'?'#e53970':'inherit';
+}
+function show(name,btn){
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+const page=document.getElementById('page');
+if(name==='Home'){location.reload();return;}
+page.innerHTML='<h2>'+name+'</h2><p>Welcome to Sutra '+name+'.</p><p>More features are being built.</p>';
+}
+</script>
+</body>
+</html>
